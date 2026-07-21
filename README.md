@@ -161,7 +161,7 @@ http://localhost:8000
 
 ```env
 APP_NAME="Car Project"
-APP_URL=http://localhost:8000
+APP_URL=https://lamilam-s-car.onrender.com/
 
 DB_DATABASE=car_project
 DB_USERNAME=root
