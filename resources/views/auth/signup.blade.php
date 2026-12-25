@@ -4,7 +4,7 @@
     <form action="{{ route('postSignUp') }}" method="POST">
         @csrf
 
-        <div class="form-group">
+        <!-- <div class="form-group">
             <input type="email" name="email" placeholder="Your Email" required>
         </div>
 
@@ -33,7 +33,7 @@
 
         <button class="btn btn-primary btn-login w-full">
             Signup
-        </button>
+        </button> -->
 
         <div class="gap-1 social-auth-buttons">    
             <x-google-btn/>
@@ -42,9 +42,9 @@
             <x-facebook-btn/> 
         </div> -->
         
-        <div class="login-text-dont-have-account">
+        <!-- <div class="login-text-dont-have-account">
             Already have an account? -
             <a href="{{ route('login') }}"> Click here to login </a>
-        </div>
+        </div> -->
     </form>
 </x-guest-layout>
