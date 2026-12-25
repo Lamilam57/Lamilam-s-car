@@ -1,6 +1,10 @@
 <x-guest-layout title="Login | Car Findal Service" class="page-signup">
   <h1 class="auth-page-title">Login</h1>
-  
+  <div class="login-text-dont-have-account">
+            Don't have an account? -
+            <a href="{{ route('signup') }}">  Click here to create one </a>
+    </div>
+
   <!-- Display errors -->
   <x-error-message/>    
 
@@ -57,11 +61,11 @@
             <x-facebook-btn/> 
         </div> -->
 
-        
-
-    <!-- </form> -->
-      <div class="login-text-dont-have-account">
+        <!-- <div class="login-text-dont-have-account">
             Don't have an account? -
             <a href="{{ route('signup') }}">  Click here to create one </a>
-        </div>
-</x-guest-layout>
+        </div> -->
+
+
+    <!-- </form> -->
+      </x-guest-layout>
