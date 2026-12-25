@@ -23,13 +23,6 @@ use App\Http\Controllers\SignupController;
 use App\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
-/*-------------------------------
-| Public Home Page
---------------------------------*/
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/car/notavailable', [AdminController::class, 'notavailable'])->middleware(['auth', 'role:admin'])->name('car.notavailable');
-    // Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
-
 Route::get('/ssl-check', function () {
 
     $certificate = '/etc/secrets/raff-ca.pem';
@@ -51,6 +44,14 @@ Route::get('/ssl-check', function () {
     ]);
 
 });
+
+/*-------------------------------
+| Public Home Page
+--------------------------------*/
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/car/notavailable', [AdminController::class, 'notavailable'])->middleware(['auth', 'role:admin'])->name('car.notavailable');
+    // Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
+
 /*-------------------------------
 | Guest-only Routes
 | Only users who are NOT logged in
