@@ -5,9 +5,9 @@
   <x-error-message/>    
 
 
-    <form action="{{ route('postLogin') }}" method="POST">
+    <!-- <form action="{{ route('postLogin') }}" method="POST">
       
-        @csrf
+        @csrf -->
 
         <!-- <div class="form-group">
           <input
@@ -57,10 +57,11 @@
             <x-facebook-btn/> 
         </div> -->
 
-        <div class="login-text-dont-have-account">
+        
+
+    <!-- </form> -->
+      <div class="login-text-dont-have-account">
             Don't have an account? -
             <a href="{{ route('signup') }}">  Click here to create one </a>
         </div>
-
-    </form>
 </x-guest-layout>
