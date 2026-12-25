@@ -45,6 +45,16 @@ Route::get('/ssl-check', function () {
 
 });
 
+Route::get('/ssl-check', function () {
+    $path = '/etc/secrets/raff-ca.pem';
+
+    return response()->json([
+        'file_exists' => file_exists($path),
+        'file_readable' => is_readable($path),
+        'file_size' => file_exists($path) ? filesize($path) : null,
+        'php_user' => get_current_user(),
+    ]);
+});
 /*-------------------------------
 | Public Home Page
 --------------------------------*/
