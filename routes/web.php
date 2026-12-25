@@ -55,7 +55,7 @@ Route::get('/ssl-check', function () {
             'valid' => $certificateValid,
         ],
 
-        'php_user' => get_current_user(),
+        'php_user' => get_current_user(),s
     ]);
 });
 
