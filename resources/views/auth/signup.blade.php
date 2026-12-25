@@ -1,13 +1,13 @@
 <x-guest-layout title="Signup | Car Findal Service" class="page-signup">
     <h1 class="auth-page-title">Signup</h1>
-<div class="gap-1 social-auth-buttons">    
+<!-- <div class="gap-1 social-auth-buttons">    
             <x-google-btn/>
-        </div>    
+        </div>     -->
         
-    <!-- <form action="{{ route('postSignUp') }}" method="POST">
-        @csrf -->
+    <form action="{{ route('postSignUp') }}" method="POST">
+        @csrf
 
-        <!-- <div class="form-group">
+        <div class="form-group">
             <input type="email" name="email" placeholder="Your Email" required>
         </div>
 
@@ -36,18 +36,18 @@
 
         <button class="btn btn-primary btn-login w-full">
             Signup
-        </button> -->
+        </button>
 
-        <!-- <div class="gap-1 social-auth-buttons">    
+        <div class="gap-1 social-auth-buttons">    
             <x-google-btn/>
-        </div>     -->
+        </div>    
         <!-- <div class="grid grid-cols-2 gap-1 social-auth-buttons">
             <x-facebook-btn/> 
         </div> -->
         
-        <!-- <div class="login-text-dont-have-account">
+        <div class="login-text-dont-have-account">
             Already have an account? -
             <a href="{{ route('login') }}"> Click here to login </a>
-        </div> -->
-    <!-- </form> -->
+        </div> 
+    </form>
 </x-guest-layout>
