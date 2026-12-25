@@ -23,38 +23,42 @@ use App\Http\Controllers\SignupController;
 use App\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/ssl-check', function () {
 
+use Illuminate\Support\Facades\Route;
+
+Route::get('/ssl-check', function () {
     $certificate = '/etc/secrets/raff-ca.pem';
+
+    $exists = file_exists($certificate);
+    $readable = is_readable($certificate);
+
+    $contents = ($exists && $readable)
+        ? file_get_contents($certificate)
+        : false;
+
+    $certificateValid = false;
+
+    if ($contents !== false) {
+        $certificateValid = openssl_x509_read($contents) !== false;
+    }
 
     return response()->json([
         'php_version' => PHP_VERSION,
-
         'pdo_mysql' => extension_loaded('pdo_mysql'),
-
         'openssl' => extension_loaded('openssl'),
 
-        'certificate_exists' => file_exists($certificate),
+        'certificate' => [
+            'path' => $certificate,
+            'exists' => $exists,
+            'readable' => $readable,
+            'size' => $exists ? filesize($certificate) : null,
+            'valid' => $certificateValid,
+        ],
 
-        'certificate_readable' => is_readable($certificate),
-
-        'certificate_valid' => file_exists($certificate)
-            ? openssl_x509_read(file_get_contents($certificate)) !== false
-            : false,
-    ]);
-
-});
-
-Route::get('/ssl-check', function () {
-    $path = '/etc/secrets/raff-ca.pem';
-
-    return response()->json([
-        'file_exists' => file_exists($path),
-        'file_readable' => is_readable($path),
-        'file_size' => file_exists($path) ? filesize($path) : null,
         'php_user' => get_current_user(),
     ]);
 });
+
 /*-------------------------------
 | Public Home Page
 --------------------------------*/
