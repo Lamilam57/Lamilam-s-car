@@ -69,6 +69,15 @@ COPY apache.conf /etc/apache2/sites-available/000-default.conf
 RUN chown -R www-data:www-data storage bootstrap/cache
 
 # -----------------------------
+# 5. Configure Render Secret File access
+# -----------------------------
+RUN if ! getent group 1000 >/dev/null; then \
+        groupadd --gid 1000 render-secrets; \
+    fi \
+    && usermod --append --groups 1000 www-data
+
+    
+# -----------------------------
 # 12. Expose HTTP port
 # -----------------------------
 EXPOSE 10000
