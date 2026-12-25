@@ -30,6 +30,27 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/car/notavailable', [AdminController::class, 'notavailable'])->middleware(['auth', 'role:admin'])->name('car.notavailable');
     // Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
 
+Route::get('/ssl-check', function () {
+
+    $certificate = '/etc/secrets/raff-ca.pem';
+
+    return response()->json([
+        'php_version' => PHP_VERSION,
+
+        'pdo_mysql' => extension_loaded('pdo_mysql'),
+
+        'openssl' => extension_loaded('openssl'),
+
+        'certificate_exists' => file_exists($certificate),
+
+        'certificate_readable' => is_readable($certificate),
+
+        'certificate_valid' => file_exists($certificate)
+            ? openssl_x509_read(file_get_contents($certificate)) !== false
+            : false,
+    ]);
+
+});
 /*-------------------------------
 | Guest-only Routes
 | Only users who are NOT logged in
