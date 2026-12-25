@@ -9,7 +9,7 @@
       
         @csrf
 
-        <div class="form-group">
+        <!-- <div class="form-group">
           <input
             type="email"
             name="email"
@@ -22,9 +22,9 @@
         <div class="form-group">
           <input type="password" name="password" placeholder="Your Password" />
         </div>
-        <div class="flex justify-between items-center mb-medium">
+        <div class="flex justify-between items-center mb-medium"> -->
                 <!-- Left: Remember Me Checkbox -->
-          <div>
+          <!-- <div>
             <label class="flex items-center gap-2 cursor-pointer">
               <input 
                 type="checkbox" 
@@ -36,23 +36,23 @@
               >
               <span>Remember me</span>
             </label>
-          </div>
+          </div> -->
 
 
                 <!-- Right: Reset Password Link -->
-          <div>
+          <!-- <div>
             <a href="{{ route('reset-password') }}" class="auth-page-password-reset">
               Reset Password
             </a>
           </div>
-        </div>
+        </div> -->
 
 
-        <button class="btn btn-primary btn-login w-full">Login</button>
+        <!-- <button class="btn btn-primary btn-login w-full">Login</button>
 
         <div class="gap-1 social-auth-buttons">    
             <x-google-btn/>
-        </div>    
+        </div>     -->
         <!-- <div class="grid grid-cols-2 gap-1 social-auth-buttons">
             <x-facebook-btn/> 
         </div> -->
